@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "User",
+  "type": "object",
+  "required": ["id", "email", "name"],
+  "properties": {
+    "id": {
+      "description": "Unique user identifier",
+      "type": ["integer", "string"]
+    },
+    "email": {
+      "description": "User email address",
+      "type": "string",
+      "format": "email"
+    },
+    "name": {
+      "description": "Display name",
+      "type": "string",
+      "minLength": 1
+    },
+    "role": {
+      "description": "User role",
+      "type": "string",
+      "enum": ["user", "admin", "moderator"]
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": true
+}
